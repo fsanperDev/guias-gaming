@@ -12,7 +12,8 @@ load_dotenv(ROOT_DIR / ".env")
 
 
 def _list(value: str) -> list[str]:
-    return [v.strip() for v in value.split(",") if v.strip()]
+    # Un origen nunca lleva "/" final: "https://x.github.io/" se trata como "https://x.github.io".
+    return [v.strip().rstrip("/") for v in value.split(",") if v.strip()]
 
 
 @dataclass(frozen=True)

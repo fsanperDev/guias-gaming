@@ -1,7 +1,8 @@
 import axios from "axios";
 
 // Mismo origen por defecto (/api). Para un backend en otro dominio: VITE_BACKEND_URL=https://api.ejemplo.com
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
+// Acepta la URL con o sin "/" final y con o sin "/api" al final.
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").trim().replace(/\/+$/, "").replace(/\/api$/, "");
 export const API = `${BACKEND_URL}/api`;
 
 const http = axios.create({ baseURL: API, timeout: 120000 });
