@@ -28,7 +28,7 @@ jobs:
       - run: npm install
       - run: npm run build -- --base=/guias-gaming/
         env:
-          VITE_BACKEND_URL: ${{ vars.BACKEND_URL }}
+          VITE_BACKEND_URL: ${{ vars.BACKEND_URL || 'https://guias-gaming-api.onrender.com' }}
       - run: cp build/index.html build/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
