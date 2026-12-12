@@ -1,0 +1,18 @@
+# Blueprint de Render para el backend (API FastAPI).
+# Render → New → Blueprint → elige este repositorio.
+# MONGO_URL se pide al crear el servicio (cadena de conexión de MongoDB Atlas).
+services:
+  - type: web
+    name: guias-gaming-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: eliteguias_downloader
+      - key: CORS_ORIGINS
+        value: https://fsanperdev.github.io
